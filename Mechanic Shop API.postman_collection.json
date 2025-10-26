@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Mechanic Shop API (Factory + Customers)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:5001/health"
+      }
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"first_name\": \"Charlie\", \"last_name\": \"Clutch\", \"email\": \"charlie@ex.com\", \"phone\": \"555-3333\"}"
+            },
+            "url": "http://127.0.0.1:5001/customers"
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5001/customers"
+          }
+        },
+        {
+          "name": "Get Customer 1",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5001/customers/1"
+          }
+        },
+        {
+          "name": "Update Customer 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"phone\": \"555-9999\"}"
+            },
+            "url": "http://127.0.0.1:5001/customers/1"
+          }
+        },
+        {
+          "name": "Delete Customer 1",
+          "request": {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:5001/customers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mechanics",
+      "item": [
+        {
+          "name": "Create Mechanic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"first_name\": \"Ava\", \"last_name\": \"Axle\", \"email\": \"ava@shop.com\"}"
+            },
+            "url": "http://127.0.0.1:5001/mechanics"
+          }
+        },
+        {
+          "name": "List Mechanics",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5001/mechanics"
+          }
+        },
+        {
+          "name": "Update Mechanic 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"active\": false}"
+            },
+            "url": "http://127.0.0.1:5001/mechanics/1"
+          }
+        },
+        {
+          "name": "Delete Mechanic 1",
+          "request": {
+            "method": "DELETE",
+            "url": "http://127.0.0.1:5001/mechanics/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service Tickets",
+      "item": [
+        {
+          "name": "Create Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Brake squeal\", \"description\": \"Customer reports squeaking\"}"
+            },
+            "url": "http://127.0.0.1:5001/service-tickets"
+          }
+        },
+        {
+          "name": "List Tickets",
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:5001/service-tickets"
+          }
+        },
+        {
+          "name": "Assign Mechanic (1->1)",
+          "request": {
+            "method": "PUT",
+            "url": "http://127.0.0.1:5001/service-tickets/1/assign-mechanic/1"
+          }
+        },
+        {
+          "name": "Remove Mechanic (1->1)",
+          "request": {
+            "method": "PUT",
+            "url": "http://127.0.0.1:5001/service-tickets/1/remove-mechanic/1"
+          }
+        }
+      ]
+    }
+  ]
+}

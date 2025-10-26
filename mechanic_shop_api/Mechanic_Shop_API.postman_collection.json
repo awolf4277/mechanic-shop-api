@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Mechanic Shop API",
+    "_postman_id": "f2c5b2e8-0000-4e1c-9abc-1234567890ab",
+    "description": "Endpoints for customers, mechanics, and service tickets.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Customers - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Charlie\", \"email\": \"charlie@example.com\", \"phone\": \"555-3333\"}"
+        },
+        "url": "{{base_url}}/customers/"
+      }
+    },
+    {
+      "name": "Customers - List",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/customers/"
+      }
+    },
+    {
+      "name": "Mechanics - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"first_name\": \"Maya\", \"last_name\": \"Lopez\", \"specialty\": \"Engines\"}"
+        },
+        "url": "{{base_url}}/mechanics/"
+      }
+    },
+    {
+      "name": "Mechanics - List",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/mechanics/"
+      }
+    },
+    {
+      "name": "Mechanics - Update (id=1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"specialty\": \"Transmissions\"}"
+        },
+        "url": "{{base_url}}/mechanics/1"
+      }
+    },
+    {
+      "name": "Mechanics - Delete (id=1)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/mechanics/1"
+      }
+    },
+    {
+      "name": "Tickets - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_id\": 1, \"vehicle_make\": \"Honda\", \"vehicle_model\": \"Civic\", \"issue_description\": \"Oil leak\"}"
+        },
+        "url": "{{base_url}}/service-tickets/"
+      }
+    },
+    {
+      "name": "Tickets - List",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/service-tickets/"
+      }
+    },
+    {
+      "name": "Tickets - Assign Mechanic (ticket=1, mech=2)",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/service-tickets/1/assign-mechanic/2"
+      }
+    },
+    {
+      "name": "Tickets - Remove Mechanic (ticket=1, mech=2)",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/service-tickets/1/remove-mechanic/2"
+      }
+    }
+  ]
+}
